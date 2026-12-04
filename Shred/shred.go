@@ -13,7 +13,7 @@ func verifyPath(path string) error {
 		return err
 	}
 
-	if !info.Mode().IsRegular() { // if the link is symbolic
+	if !info.Mode().IsRegular() { // rejects symlinks, directories, sockets, devices...
 		return fmt.Errorf("%s is not a regular file", path)
 	}
 
@@ -26,9 +26,9 @@ func writeFile(path string) error {
 		return err
 	}
 
-	defer file.Close() // close if retrun in loop
+	defer file.Close() // guarantees closing on early returns inside the loop
 
-	info, err := file.Stat() // if size change after VerifyPath
+	info, err := file.Stat() // size of the file actually opened (it may differ from verifyPath's)
 	if err != nil {
 		return err
 	}

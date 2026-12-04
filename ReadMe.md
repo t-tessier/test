@@ -42,7 +42,7 @@ chmod +x qemu.sh
 Implements `Shred(path)`, which checks that the target is a regular file (rejecting directories and symbolic links), overwrites its contents 3 times with random data (`crypto/rand`), flushes each pass to disk, and deletes the file.
 
 ### Prerequisites
-* Go
+* Go (version >= 1.16)
 
 ### How to run
 ```bash

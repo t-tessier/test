@@ -47,7 +47,7 @@ echo init | cpio --create --format=newc --file="$WORKDIR/initrd.img"
 
 # run qemu
 echo -e "${MAGENTA}Run qemu"
-qemu-system-amd64 -kernel "$WORKDIR/vmlinuz" -initrd "$WORKDIR/initrd.img" \
+qemu-system-x86_64 -kernel "$WORKDIR/vmlinuz" -initrd "$WORKDIR/initrd.img" \
 	-m 256 -nographic -no-reboot -append "console=ttyS0 quiet"
 
 # delete workspace
